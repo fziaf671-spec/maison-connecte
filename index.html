@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Maison Connectée</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏠 Maison Connectée</h1>
+
+    <!-- DONNÉES -->
+    <div class="card">
+        <h2>📊 Données</h2>
+        <p>Luminosité : <span id="lux">--</span> lux</p>
+        <p>Humidité : <span id="hum">--</span> %</p>
+        <p>Température : <span id="temp">--</span> °C</p>
+    </div>
+
+    <!-- ÉCLAIRAGE -->
+    <div class="card">
+        <h2>💡 Éclairage</h2>
+        <button onclick="toggleLight()">ON / OFF</button>
+    </div>
+
+    <!-- VENTILATION -->
+    <div class="card">
+        <h2>🌬️ Ventilation</h2>
+        <button onclick="toggleFan()">ON / OFF</button>
+    </div>
+
+    <!-- MODES -->
+    <div class="card">
+        <h2>⚙️ Modes</h2>
+        <button onclick="setMode('auto')">🤖 Automatique</button>
+        <button onclick="setMode('manuel')">🖐️ Manuel</button>
+        <button onclick="setMode('eco')">🌱 Éco</button>
+    </div>
+</div>
+
+<script>
+    function toggleLight() {
+        fetch("http://192.168.1.50/light");
+    }
+
+    function toggleFan() {
+        fetch("http://192.168.1.50/fan");
+    }
+
+    function setMode(mode) {
+        fetch("http://192.168.1.50/mode?value=" + mode);
+    }
+
+    // Simulation (à remplacer par ESP32 plus tard)
+    setInterval(() => {
+        document.getElementById("lux").innerText =
+            Math.floor(Math.random() * 500);
+
+        document.getElementById("hum").innerText =
+            Math.floor(Math.random() * 100);
+
+        document.getElementById("temp").innerText =
+            Math.floor(Math.random() * 35);
+    }, 2000);
+</script>
+
+</body>
+</html>
